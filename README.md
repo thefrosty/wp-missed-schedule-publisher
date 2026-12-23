@@ -47,7 +47,7 @@ Supports the following 3rd party plugin(s):
             }
       
             // Do something with the $post_id. 
-      });
+      }, 10, 2);
       ```
 - [Filters](#filters)
 
