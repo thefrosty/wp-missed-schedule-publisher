@@ -29,7 +29,7 @@ class SimpleHistory implements WpHooksInterface
     public function addHooks(): void
     {
         $this->addAction(MissedSchedulePublisher::ACTION_SCHEDULE_MISSED, [$this, 'scheduleMissed']);
-        $this->addAction(MissedSchedulePublisher::ACTION_SCHEDULE_PUBLISH, [$this, 'schedulePublish']);
+        $this->addAction(MissedSchedulePublisher::ACTION_SCHEDULE_PUBLISH, [$this, 'schedulePublish'], 10, 2);
     }
 
     /**
