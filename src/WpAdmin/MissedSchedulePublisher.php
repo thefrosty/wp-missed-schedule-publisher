@@ -281,17 +281,19 @@ JS;
 
         update_option(self::OPTION_NAME, time(), false);
 
-        $scheduled_ids = array_map('intval', $wpdb->get_col(
+        $scheduled_ids = $wpdb->get_col(
             $wpdb->prepare(
                 "SELECT ID FROM $wpdb->posts WHERE post_date <= %s AND post_status = 'future' LIMIT %d",
                 strval(current_time('mysql')),
                 $this->getBatchLimit()
             )
-        ));
+        );
 
-        if ($scheduled_ids === []) {
+        if (empty($scheduled_ids) || !count($scheduled_ids)) {
             return;
         }
+
+        $scheduled_ids = array_map('intval', $scheduled_ids);
 
         /**
          * Trigger action on missed scheduled ID's.
