@@ -15,6 +15,7 @@ use function array_map;
 use function count;
 use function current_time;
 use function do_action;
+use function esc_url_raw;
 use function get_option;
 use function get_post_status;
 use function hash_equals;
@@ -112,7 +113,7 @@ class MissedSchedulePublisher implements HttpFoundationRequestInterface, WpHooks
             ],
         ];
 
-        wp_safe_remote_post(esc_url($request['url']), $request['args']);
+        wp_safe_remote_post(esc_url_raw($request['url']), $request['args']);
     }
 
     /**
