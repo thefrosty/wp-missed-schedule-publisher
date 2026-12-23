@@ -14,6 +14,8 @@ use function apply_filters;
 use function array_map;
 use function count;
 use function current_time;
+use function do_action;
+use function esc_url_raw;
 use function get_option;
 use function get_post_status;
 use function hash_equals;
@@ -111,7 +113,7 @@ class MissedSchedulePublisher implements HttpFoundationRequestInterface, WpHooks
             ],
         ];
 
-        wp_safe_remote_post(esc_url($request['url']), $request['args']);
+        wp_safe_remote_post(esc_url_raw($request['url']), $request['args']);
     }
 
     /**
@@ -279,15 +281,15 @@ JS;
 
         update_option(self::OPTION_NAME, time(), false);
 
-        $scheduled_ids = $wpdb->get_col(
+        $scheduled_ids = array_map('intval', $wpdb->get_col(
             $wpdb->prepare(
                 "SELECT ID FROM $wpdb->posts WHERE post_date <= %s AND post_status = 'future' LIMIT %d",
                 strval(current_time('mysql')),
                 $this->getBatchLimit()
             )
-        );
+        ));
 
-        if (empty($scheduled_ids) || !count($scheduled_ids)) {
+        if ($scheduled_ids === []) {
             return;
         }
 
@@ -295,7 +297,7 @@ JS;
          * Trigger action on missed scheduled ID's.
          * @param array $scheduled_ids
          */
-        $this->doAction(self::ACTION_SCHEDULE_MISSED, [$scheduled_ids]);
+        do_action(self::ACTION_SCHEDULE_MISSED, $scheduled_ids);
 
         if (count($scheduled_ids) === $this->getBatchLimit()) {
             // There's a bit to do.
@@ -303,7 +305,7 @@ JS;
         }
 
         // Publish the posts.
-        array_map(static function (int $id): void {
+        foreach ($scheduled_ids as $id) {
             $old_status = get_post_status($id);
             wp_publish_post($id);
             /**
@@ -311,7 +313,7 @@ JS;
              * @param int $id
              * @param false|string $old_status
              */
-            $this->addAction(self::ACTION_SCHEDULE_PUBLISH, [$id, $old_status]);
-        }, $scheduled_ids);
+            do_action(self::ACTION_SCHEDULE_PUBLISH, $id, $old_status);
+        }
     }
 }
