@@ -31,11 +31,13 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
 
 $plugin = PluginFactory::create('missed-schedule-publisher');
 
+// The check runs from front-end page views (and the Ajax request they send), so it can't be limited to the admin.
+$plugin
+    ->add(new Integration\SimpleHistory())
+    ->add(new WpAdmin\MissedSchedulePublisher());
+
 if (is_admin()) {
-    $plugin
-        ->add(new DisablePluginUpdateCheck())
-        ->add(new Integration\SimpleHistory())
-        ->add(new WpAdmin\MissedSchedulePublisher());
+    $plugin->add(new DisablePluginUpdateCheck());
 }
 
 add_action('plugins_loaded', static function () use ($plugin): void {
