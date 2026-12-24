@@ -21,5 +21,4 @@ jobs:
       - name: Build and publish the zip
         uses: thefrosty/wp-utilities-dev/actions/publish-plugin@main
         with:
-          php-version: '8.1'
           versioned-copy: 'true' # For Git Updater.

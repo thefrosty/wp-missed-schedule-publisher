@@ -4,10 +4,10 @@
  * Description: Catches scheduled posts that have been missed and publishes them.
  * Author: Austin Passy
  * Author URI: https://austin.passy.co/
- * Version: 1.0.2
- * Requires at least: 6.6
- * Tested up to: 6.7.1
- * Requires PHP: 8.1
+ * Version: 2.0.0
+ * Requires at least: 6.9
+ * Tested up to: 7.2
+ * Requires PHP: 8.4
  * Plugin URI: https://github.com/thefrosty/wp-missed-schedule-publisher
  * GitHub Plugin URI: https://github.com/thefrosty/wp-missed-schedule-publisher
  * Primary Branch: main

@@ -24,15 +24,15 @@ use function nocache_headers;
 use function sprintf;
 use function strval;
 use function substr;
-use function TheFrosty\WpUtilities\wp_enqueue_script;
-use function TheFrosty\WpUtilities\wp_register_script;
 use function time;
 use function update_option;
 use function wp_add_inline_script;
+use function wp_enqueue_script;
 use function wp_hash;
 use function wp_json_encode;
 use function wp_nonce_tick;
 use function wp_publish_post;
+use function wp_register_script;
 use function wp_safe_remote_post;
 use function wp_send_json_success;
 use const MINUTE_IN_SECONDS;
@@ -46,15 +46,15 @@ class MissedSchedulePublisher implements HttpFoundationRequestInterface, WpHooks
 
     use HooksTrait, HttpFoundationRequestTrait;
 
-    public final const FILTER_BATCH_LIMIT = 'wp_missed_scheduled_publisher_batch_limit';
-    public final const FILTER_FREQUENCY = 'wp_missed_scheduled_publisher_frequency';
-    public final const ACTION_SCHEDULE_MISSED = 'wp_missed_scheduled_publisher_schedule_missed';
-    public final const ACTION_SCHEDULE_PUBLISH = 'wp_missed_scheduled_publisher_schedule_publish';
-    protected final const ACTION = 'wp_missed_scheduled_publisher';
-    protected final const DEFAULT_BATCH_LIMIT = 20;
-    protected final const FALLBACK_MULTIPLIER = 1.1;
-    protected final const NONCE = self::ACTION . '_nonce';
-    protected final const OPTION_NAME = 'wp_missed_scheduled_last_run';
+    public final const string ACTION_SCHEDULE_MISSED = 'wp_missed_scheduled_publisher_schedule_missed';
+    public final const string ACTION_SCHEDULE_PUBLISH = 'wp_missed_scheduled_publisher_schedule_publish';
+    public final const string FILTER_BATCH_LIMIT = 'wp_missed_scheduled_publisher_batch_limit';
+    public final const string FILTER_FREQUENCY = 'wp_missed_scheduled_publisher_frequency';
+    protected final const string ACTION = 'wp_missed_scheduled_publisher';
+    protected final const int DEFAULT_BATCH_LIMIT = 20;
+    protected final const float FALLBACK_MULTIPLIER = 1.1;
+    protected final const string NONCE = self::ACTION . '_nonce';
+    protected final const string OPTION_NAME = 'wp_missed_scheduled_last_run';
 
     /**
      * Extra check to remove the loopBack method.
