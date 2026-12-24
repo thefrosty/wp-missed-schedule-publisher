@@ -8,9 +8,14 @@
 
 Catches scheduled posts that have been missed and publishes them.
 
+## Requirements
+
+PHP 8.4 and WordPress 6.9 or later. Version 1 works with PHP 8.1, but not next to other plugins that have
+[wp-utilities](https://github.com/thefrosty/wp-utilities) 4.
+
 ## Package Installation (via Composer)
 
-`$ composer require thefrosty/wp-missed-schedule-publisher:^1.0`
+`$ composer require thefrosty/wp-missed-schedule-publisher:^2.0`
 
 ----
 
